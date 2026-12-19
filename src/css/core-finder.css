@@ -1,0 +1,244 @@
+/* Core Finder and desktop workspace for the Team Builder */
+
+/* Wide screens: input, partner list and detail side by side */
+@media only screen and (min-width: 1400px) {
+	.core-workspace {
+		display: grid;
+		grid-template-columns: minmax(320px, 380px) minmax(380px, 1fr) minmax(440px, 1.3fr);
+		gap: 16px;
+		align-items: start;
+	}
+
+	.core-workspace > .section,
+	.core-workspace-input > .section {
+		margin-top: 0;
+	}
+
+	.core-workspace-input .rate-btn {
+		width: 100%;
+		margin: 10px 0;
+	}
+
+	.core-finder-list,
+	.core-finder-detail {
+		position: sticky;
+		top: 70px;
+		max-height: calc(100vh - 90px);
+		overflow-y: auto;
+	}
+}
+
+.core-finder h3 {
+	margin: 0 0 6px 0;
+}
+
+.core-finder h4 {
+	margin: 16px 0 6px 0;
+}
+
+.core-finder-status {
+	margin: 0 0 10px 0;
+	font-size: 14px;
+}
+
+.core-finder-run {
+	display: none;
+	margin-bottom: 10px;
+}
+
+.core-finder-progress {
+	display: none;
+	height: 8px;
+	border-radius: 4px;
+	background: rgba(0, 0, 0, 0.1);
+	overflow: hidden;
+	margin-bottom: 10px;
+}
+
+.core-finder-progress span {
+	display: block;
+	height: 100%;
+	width: 0;
+	background: #596d7d;
+	transition: width 0.2s;
+}
+
+/* Partner and lead lists */
+
+.core-finder-table {
+	font-size: 13px;
+}
+
+.core-finder-row {
+	display: grid;
+	grid-template-columns: 24px minmax(110px, 1fr) 44px 56px 40px 56px 56px 40px;
+	gap: 6px;
+	align-items: center;
+	padding: 6px 4px;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.core-finder-table.leads .core-finder-row {
+	grid-template-columns: 24px minmax(110px, 1fr) 44px 72px 72px 40px;
+}
+
+.core-finder-row[data-index] {
+	cursor: pointer;
+}
+
+.core-finder-row[data-index]:hover,
+.core-finder-row[data-index]:focus-visible {
+	background: rgba(89, 109, 125, 0.08);
+}
+
+.core-finder-row.selected {
+	background: rgba(89, 109, 125, 0.16);
+	border-radius: 6px;
+}
+
+.core-finder-row.header {
+	font-weight: bold;
+	font-size: 12px;
+	color: #3f4b54;
+}
+
+.core-finder-row .name small {
+	display: block;
+	font-size: 11px;
+	color: #596d7d;
+}
+
+.core-finder-row .score {
+	font-weight: bold;
+}
+
+.core-finder-row .holes.has-holes {
+	color: #b23b3b;
+	font-weight: bold;
+}
+
+.core-finder-row .core-finder-add {
+	flex: none;
+	width: 32px;
+	height: 32px;
+	line-height: 20px;
+	margin: 0;
+}
+
+.core-finder-bar {
+	display: block;
+	height: 8px;
+	border-radius: 4px;
+	background: rgba(0, 0, 0, 0.1);
+	overflow: hidden;
+}
+
+.core-finder-bar span {
+	display: block;
+	height: 100%;
+	background: #596d7d;
+}
+
+/* Detail panel */
+
+.core-finder-detail.empty {
+	display: none;
+}
+
+.core-finder-detail-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 10px;
+}
+
+.core-finder-score {
+	font-size: 20px;
+	font-weight: bold;
+}
+
+.core-finder-metrics {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.core-finder-metrics div {
+	padding: 8px;
+	border-radius: 6px;
+	background: rgba(89, 109, 125, 0.08);
+}
+
+.core-finder-metrics b {
+	display: block;
+	font-size: 18px;
+}
+
+.core-finder-metrics span {
+	font-size: 12px;
+	color: #3f4b54;
+}
+
+.core-finder-heatmap {
+	width: 100%;
+	font-size: 13px;
+	border-collapse: collapse;
+}
+
+.core-finder-heatmap th,
+.core-finder-heatmap td {
+	padding: 4px 6px;
+	text-align: left;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.core-finder-heatmap td.rating {
+	text-align: center;
+	font-weight: bold;
+	color: #fff;
+	width: 90px;
+}
+
+.core-finder-heatmap td.rating.win { background: #2f8f5b; }
+.core-finder-heatmap td.rating.close-win { background: #77ad5c; }
+.core-finder-heatmap td.rating.close-loss { background: #d29a3f; }
+.core-finder-heatmap td.rating.loss { background: #c04b4b; }
+
+.core-finder-heatmap tr.hole td:first-child,
+.core-finder-heatmap tr.hole td.status {
+	color: #b23b3b;
+	font-weight: bold;
+}
+
+.core-finder-heatmap td.status {
+	font-size: 12px;
+}
+
+.core-finder-note {
+	font-size: 12px;
+	color: #596d7d;
+}
+
+.core-finder-chains,
+.core-finder-leads {
+	margin: 0;
+	padding-left: 18px;
+	font-size: 13px;
+}
+
+.core-finder-leads small {
+	display: block;
+	color: #596d7d;
+}
+
+/* Narrow screens: let the lists scroll sideways instead of squeezing */
+@media only screen and (max-width: 720px) {
+	.core-finder-results {
+		overflow-x: auto;
+	}
+
+	.core-finder-table {
+		min-width: 520px;
+	}
+}
