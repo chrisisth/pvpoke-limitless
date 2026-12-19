@@ -28,6 +28,7 @@ var InterfaceMaster = (function () {
 			var runningResults = false;
 
 			var histograms = [];
+			var coreFinder;
 
 			this.context = "team";
 
@@ -47,6 +48,13 @@ var InterfaceMaster = (function () {
 
 				multiSelectors[0].setMaxPokemonCount(3);
 				multiSelectors[0].setContext("team");
+
+				// Core Finder panel: partner and lead search for robust cores
+				coreFinder = new CoreFinder({
+					getTeam: function(){ return multiSelectors[0].getPokemonList(); },
+					getBattle: function(){ return battle; }
+				});
+				multiSelectors[0].setUpdateCallback(coreFinder.onTeamChange);
 
 
 				$(".format-select").on("change", selectFormat);

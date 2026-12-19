@@ -12,6 +12,11 @@ require_once 'header.php';
 
 <h1>Team Builder</h1>
 
+<link rel="stylesheet" type="text/css" href="<?php echo $WEB_ROOT; ?>css/core-finder.css?v=<?php echo $SITE_VERSION; ?>">
+
+<div class="core-workspace">
+<div class="core-workspace-input">
+
 <div class="section league-select-container team-content white">
 	<p>Select your Pokemon and movesets below. You'll see how your team matches up against top Pokemon, which Pokemon pose a potential threat, and potential alternatives for your team. You can also use this tool to identify strong team cores and how to break them.</p>
 	<?php require 'modules/formatselect.php'; ?>
@@ -138,6 +143,22 @@ require_once 'header.php';
 
 <div class="section white error">Please select one or more Pokemon.</div>
 
+</div>
+
+<div class="section white core-finder core-finder-list">
+	<h3>Safe Core Partners</h3>
+	<p class="core-finder-status"></p>
+	<a href="#" class="button core-finder-run">Find safe cores</a>
+	<div class="core-finder-progress"><span></span></div>
+	<div class="core-finder-results"></div>
+</div>
+
+<div class="section white core-finder core-finder-detail empty" aria-live="polite">
+	<div class="core-finder-detail-content"></div>
+</div>
+
+</div>
+
 <div class="section typings white">
 	<a href="#" class="toggle active">Overview <span class="arrow-down">&#9660;</span><span class="arrow-up">&#9650;</span></a>
 	<div class="toggle-content article">
@@ -233,8 +254,11 @@ require_once 'header.php';
 <script src="<?php echo $WEB_ROOT; ?>js/interface/BattleHistogram.js?v=<?php echo $SITE_VERSION; ?>"></script>
 <script src="<?php echo $WEB_ROOT; ?>js/interface/ModalWindow.js?v=<?php echo $SITE_VERSION; ?>"></script>
 <script src="<?php echo $WEB_ROOT; ?>js/interface/PokeSearch.js?v=<?php echo $SITE_VERSION; ?>"></script>
+<script src="<?php echo $WEB_ROOT; ?>js/interface/CoreFinder.js?v=<?php echo $SITE_VERSION; ?>"></script>
 <script src="<?php echo $WEB_ROOT; ?>js/battle/rankers/TeamRanker.js?v=<?php echo $SITE_VERSION; ?>"></script>
 <script src="<?php echo $WEB_ROOT; ?>js/battle/analyzers/CoreSynergyAnalyzer.js?v=<?php echo $SITE_VERSION; ?>"></script>
+<script src="<?php echo $WEB_ROOT; ?>js/battle/analyzers/CoreMatrix.js?v=<?php echo $SITE_VERSION; ?>"></script>
+<script src="<?php echo $WEB_ROOT; ?>js/battle/analyzers/MirrorCoreAnalyzer.js?v=<?php echo $SITE_VERSION; ?>"></script>
 <script src="<?php echo $WEB_ROOT; ?>js/Main.js?v=3"></script>
 
 <?php require_once 'footer.php'; ?>
